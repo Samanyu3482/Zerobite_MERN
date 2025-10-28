@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ZeroBite — Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- top navigation bar -->
+    <header class="topbar">
+      <div class="container">
+        <div class="brand">
+          <!-- Leaf-styled logo -->
+          <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+            <path d="M32 4C18 12 8 26 8 40c0 10 7 20 24 20s24-10 24-20C56 26 46 12 32 4z" fill="#009957" />
+            <path d="M32 12c-6 12-6 28 0 40" stroke="white" stroke-width="3" stroke-linecap="round" />
+          </svg>
+          <div class="brand-text">
+            <div class="brand-title">ZeroBite</div>
+            <div class="brand-sub">Share • Rescue • Care</div>
+          </div>
+        </div>
+
+        <nav class="main-nav">
+          <a class="nav-item" href="/zerobite">Home</a>
+          <a class="nav-item active" href="/zerobite/donations">Donations</a>
+          <a class="nav-item" href="/zerobite/donate">Donate</a>
+          <a class="nav-item" href="/zerobite/volunteer">Volunteer</a>
+          <a class="nav-item" href="/zerobite/analytics">Analytics</a>
+          <a class="nav-item" href="/zerobite/rewards">Rewards</a>
+        </nav>
+
+        <div class="top-actions">
+          <% if (user) { %>
+            <span class="welcome-user">Welcome, <%= user.name %></span>
+            <form method="post" action="/zerobite/logout" style="display:inline;">
+              <button class="btn ghost welcome-user">Logout</button>
+            </form>
+            <% } else { %>
+              <button class="btn ghost" id="loginButton">Login</button>
+              <button class="btn primary" id="getStartedButton">Get Started</button>
+              <% } %>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- hero section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <h1 class="hero-title">
+            Together we can <br>
+            <span class="accent" id="animatedWords"></span>
+          </h1>
+          <p class="hero-lead">
+            Join thousands of donors and volunteers redistributing surplus meals to communities in need.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="/zerobite/donate" class="btn primary large">Donate</a>
+            <a href="/zerobite/volunteer" class="btn outline large">Volunteer Pickup</a>
+          </div>
+
+          <ul class="kpis">
+            <li>
+              <div class="kpi-value" data-target="1200000">0</div>
+              <div class="kpi-label">Meals redistributed</div>
+            </li>
+            <li>
+              <div class="kpi-value" data-target="45000">0</div>
+              <div class="kpi-label">Active donors</div>
+            </li>
+            <li>
+              <div class="kpi-value" data-target="8100">0</div>
+              <div class="kpi-label">Volunteer shifts</div>
+            </li>
+          </ul>
+
+        </div>
+
+        <div class="hero-right">
+          <!-- Replace with actual illustration/screenshot -->
+          <div class="mock-phone">
+            <div id="mockPhoneCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel"
+              data-bs-interval="3000">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img src="assets/img1.jpg" class="d-block w-100" alt="Slide 1" />
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/img2.jpg" class="d-block w-100" alt="Slide 2" />
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/img3.jpg" class="d-block w-100" alt="Slide 3" />
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/img4.jpg" class="d-block w-100" alt="Slide 4" />
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/img5.jpg" class="d-block w-100" alt="Slide 5" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container features-row">
+
+        <article class="feature-card" data-aos="fade-up" data-aos-delay="100" data-aos-offset="200">
+          <!-- donation icon -->
+          <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+            <rect x="12" y="20" width="40" height="28" rx="6" fill="#009957" opacity="0.2" />
+            <path d="M20 34h24M20 26h24" stroke="#009957" stroke-width="3" stroke-linecap="round" />
+          </svg>
+          <h3 class="feature-title">Track Donations</h3>
+          <p class="feature-desc">View donation history and impact reports in one place.</p>
+        </article>
+
+        <article class="feature-card" data-aos="fade-up" data-aos-delay="300" data-aos-offset="200">
+          <!-- volunteer icon -->
+          <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+            <circle cx="32" cy="20" r="8" fill="#009957" />
+            <path d="M16 50c4-12 28-12 32 0" stroke="#009957" stroke-width="4" fill="none" stroke-linecap="round" />
+          </svg>
+          <h3 class="feature-title">Volunteer Pickup</h3>
+          <p class="feature-desc">Sign up to collect and deliver surplus meals near you.</p>
+        </article>
+
+        <article class="feature-card" data-aos="fade-up" data-aos-delay="500" data-aos-offset="200">
+          <!-- rewards icon -->
+          <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+            <polygon points="32,10 38,26 55,26 41,38 46,54 32,45 18,54 23,38 9,26 26,26" fill="#009957" />
+          </svg>
+          <h3 class="feature-title">Earn Rewards</h3>
+          <p class="feature-desc">Get points & recognitions for your contributions.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>© 2025 ZeroBite</div>
+        <div class="footer-links">
+          <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-tabs">
+        <button class="tab-link active" id="loginTab">Login</button>
+        <button class="tab-link" id="signupTab">Sign Up</button>
+      </div>
+      <div class="modal-content">
+        <form class="form active" id="loginForm" method="post" action="/zerobite/login">
+          <h2>Login</h2>
+          <input type="email" name="email" placeholder="email" required>
+          <input type="password" name="password" placeholder="Password" required>
+          <button class="btn primary full">Login</button>
+        </form>
+        <form class="form" id="signupForm" method="post" action="/zerobite/signup">
+          <h2>Sign Up</h2>
+          <input type="text" name="name" placeholder="Name" required>
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="password" name="password" placeholder="Password" required>
+          <button class="btn primary full">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/index.js"></script>
+  <script src="js/script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      easing: 'ease-in-out',
+      once: true
+    });
+
+    window.addEventListener('load', () => {
+      AOS.refresh();
+    });
+  </script>
+
+</body>
+
+</html>

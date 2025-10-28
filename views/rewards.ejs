@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>ZeroBite — Rewards</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- Navbar -->
+    <header class="topbar">
+      <div class="container">
+        <div class="brand">
+          <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+            <path d="M32 4C18 12 8 26 8 40c0 10 7 20 24 20s24-10 24-20C56 26 46 12 32 4z" fill="#009957"/>
+            <path d="M32 12c-6 12-6 28 0 40" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="brand-text">
+            <div class="brand-title">ZeroBite</div>
+            <div class="brand-sub">Share • Rescue • Care</div>
+          </div>
+        </div>
+
+           <nav class="main-nav">
+          <a class="nav-item" href="/zerobite">Home</a>
+          <a class="nav-item active" href="/zerobite/donations">Donations</a>
+          <a class="nav-item" href="/zerobite/donate">Donate</a>
+          <a class="nav-item" href="/zerobite/volunteer">Volunteer</a>
+          <a class="nav-item" href="/zerobite/analytics">Analytics</a>
+          <a class="nav-item" href="/zerobite/rewards">Rewards</a>
+        </nav>
+
+
+        <div class="top-actions">
+          <% if (user) { %>
+            <span class="welcome-user">Welcome, <%= user.name %></span>
+            <form method="post" action="/zerobite/logout" style="display:inline;">
+              <button class="btn ghost welcome-user">Logout</button>
+            </form>
+            <% } else { %>
+              <button class="btn ghost" id="loginButton">Login</button>
+              <button class="btn primary" id="getStartedButton">Get Started</button>
+              <% } %>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="page-title">Rewards</h1>
+        <p class="page-subtitle">Earn points, redeem gifts, and celebrate your impact.</p>
+      </div>
+    </section>
+
+    <!-- Rewards Content -->
+    <section class="rewards-section container">
+      <!-- User Balance -->
+      <div class="reward-balance">
+        <h2>Your Balance</h2>
+        <div class="balance-card">
+          <div class="balance-value">2,450 pts</div>
+          <div class="balance-label">Available to Redeem</div>
+        </div>
+      </div>
+
+      <!-- Rewards Grid -->
+      <div class="rewards-grid">
+        <div class="reward-card">
+          <img src="assets/voucher.png" alt="Gift Voucher">
+          <h3>Gift Voucher</h3>
+          <p>Redeem a ₹500 voucher at partner stores.</p>
+          <button class="btn primary">Redeem — 1000 pts</button>
+        </div>
+        <div class="reward-card">
+          <img src="assets/badge.png" alt="Impact Badge">
+          <h3>Impact Badge</h3>
+          <p>Earn a digital badge for your profile.</p>
+          <button class="btn primary">Redeem — 500 pts</button>
+        </div>
+        <div class="reward-card">
+          <img src="assets/tshirt.png" alt="ZeroBite T-shirt">
+          <h3>ZeroBite T-shirt</h3>
+          <p>Show your support with a branded T-shirt.</p>
+          <button class="btn primary">Redeem — 2000 pts</button>
+        </div>
+      </div>
+
+      <!-- Leaderboard -->
+      <div class="leaderboard">
+        <h2>Top Contributors</h2>
+        <ol class="leaderboard-list">
+          <li>🥇 Green Grocers — 12,500 pts</li>
+          <li>🥈 Fresh Market Co — 11,800 pts</li>
+          <li>🥉 Community Kitchen — 10,200 pts</li>
+          <li>Healthy Bites — 9,400 pts</li>
+          <li>Corner Bakery — 8,900 pts</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>© 2025 ZeroBite</div>
+        <div class="footer-links">
+          <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
